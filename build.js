@@ -362,7 +362,8 @@ function topicPage(name) {
   const n     = examples.length;
   const level = overallDifficulty(examples);
   const guide = TOPIC_CONTENT[name];
-  const title = `${name}の仕訳｜簿記3級 例題${n}問と解説【${SITE_NAME}】`;
+  const titleHead = (guide && guide.titleHead) || `${name}の仕訳`;
+  const title = `${titleHead}｜簿記3級 例題${n}問と解説【${SITE_NAME}】`;
   const description = guide
     ? `簿記3級「${name}」の仕訳を解説。${guide.lead}例題${n}問と無料の練習アプリ付きです。`
     : `簿記3級「${name}」の仕訳を例題${n}問で解説。借方・貸方の考え方を1問ずつ確認できます（${level}）。無料アプリで同じ論点を無限に反復練習できます。`;
