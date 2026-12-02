@@ -280,7 +280,7 @@ function head({ title, description, canonical, jsonLd, cssPrefix, current, appHr
 function foot(cssPrefix) {
   return `
   <footer>
-    <p><a href="${cssPrefix}">${SITE_NAME}</a> ｜ <a href="${cssPrefix}topics/">論点一覧</a> ｜ <a href="${cssPrefix}about.html">運営者情報</a></p>
+    <p><a href="${cssPrefix}">${SITE_NAME}</a> ｜ <a href="${cssPrefix}topics/">論点一覧</a> ｜ <a href="${cssPrefix}story/">合格体験記</a> ｜ <a href="${cssPrefix}about.html">運営者情報</a></p>
     <p style="margin-top:4px">問題は学習用に作成したオリジナルです</p>
   </footer>
 </div>
@@ -703,6 +703,121 @@ function mockIndexPage() {
   </script>` + foot('../');
 }
 
+// ── 合格体験記 ──
+// 本人の実体験（受験記録と本人談）だけで書く。数字は vault の projects/無限仕訳/簿記3級受験記録.md が正。
+const STORY_RECORDS = [
+  [1, '2025/04/18', 39, 27, 6, 6], [2, '2025/04/29', 40, 33, 4, 3], [3, '2025/07/11', null, null, null, null],
+  [4, '2026/05/17', 59, 33, 0, 26], [5, '2026/06/04', 61, 36, 4, 21], [6, '2026/08/13', 63, 33, 9, 21],
+  [7, '2026/10/05', 64, 39, 2, 23], [8, '2026/10/23', 50, 36, 5, 9], [9, '2026/11/02', 61, 36, 8, 17],
+  [10, '2026/11/06', 80, 39, 13, 28],
+];
+function storyPage() {
+  const url = `${SITE_URL}story/`;
+  const h1 = '【実録】簿記3級の合格には仕訳を大量に解くべし｜9回落ちてから変えた2つのこと';
+  const title = `${h1}【${SITE_NAME}】`;
+  const description = '簿記3級に9回落ちて10回目に80点で合格した記録です。講座を買っても落ちた原因は、仕訳を解いた回数と受験の間隔でした。10回分の点数と、合格のために変えた2つのことを公開します。';
+  const crumbs = [{ name: SITE_NAME, href: '../', url: SITE_URL }, { name: '合格体験記', url }];
+  const jsonLd = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Article', headline: h1, description, url, inLanguage: 'ja', dateModified: BUILD_DATE,
+      author: { '@type': 'Person', name: 'といし' } },
+    breadcrumbJsonLd(crumbs) ] };
+  const cell = v => (v === null ? '—' : v);
+  const rows = STORY_RECORDS.map(([n, d, sum, q1, q2, q3]) =>
+    `<tr${n === 10 ? ' class="is-pass"' : ''}><td>${n}</td><td>${d}</td><td>${sum === null ? '不明' : n === 10 ? `<strong>${sum}（合格）</strong>` : sum}</td><td>${cell(q1)}</td><td>${cell(q2)}</td><td>${cell(q3)}</td></tr>`).join('\n          ');
+  const ifFull = STORY_RECORDS.filter(r => [4, 5, 6, 7, 9].includes(r[0])).map(([n, , sum, q1]) =>
+    `<tr><td>${n}</td><td>${sum}</td><td>${sum - q1 + 45}</td></tr>`).join('\n          ');
+  return head({ title, description, canonical: url, jsonLd, cssPrefix: '../', current: '' }) +
+    breadcrumbs(crumbs) + `
+  <section class="intro story-intro">
+    <h1>${h1}</h1>
+    <div class="story-voice">
+      <p>「講座を買って、動画も見た。なのに簿記3級に受からない」</p>
+      <p>「60点台で何度も止まって、もう向いていないのかもしれない」</p>
+    </div>
+    <p>そう感じていませんか。実は落ち続ける原因は理解不足ではなく、仕訳を解いた回数と受験の間隔の2つです。</p>
+    <p>僕は1回目の受験の前にクレアールの講座を買ったものの9回も落ちました。3回目の後は心が折れかけて次の受験まで310日空いています。<br>そこから仕訳だけを大量に解けるアプリを自分で作り、受験の間を詰めて10回目にようやく80点で合格しました。<br>この記事では10回分の点数をすべて公開しています。僕がどこで点を落としていて、最後に何を変えたのかがわかります。</p>
+    <p>あなたがどのフェーズにいても、読み終えるころには次の受験までに何をすればいいかが分かります。何度も落ちて手が止まっている人ほど最後まで読んでみてください。</p>
+  </section>
+  <main>
+    <div class="guide story">
+      <section class="guide-section">
+        <h2 class="section-title">簿記3級に9回落ちた、10回分の点数</h2>
+        <div class="story-table-wrap"><table class="story-table">
+          <thead><tr><th>回</th><th>受験日</th><th>合計</th><th>第1問<br>（45点）</th><th>第2問<br>（20点）</th><th>第3問<br>（35点）</th></tr></thead>
+          <tbody>
+          ${rows}
+          </tbody>
+        </table></div>
+        <p>合格点は70点です。4回目から9回目まで、6回続けて60点前後で止まっていました。</p>
+      </section>
+
+      <section class="guide-section">
+        <h2 class="section-title">簿記3級の講座はクレアール。教材は良かったのに落ちた</h2>
+        <p>1回目の受験の前に、クレアールの簿記講座を買いました。動画の先生は話し方に癖があって、聞いていて面白いです。講義の説明は丁寧で、内容の理解に困ったことはありません。</p>
+        <p>それでも9回落ちました。今振り返ると、足りなかったのは「理解」ではなく、仕訳を手で解いた回数です。</p>
+      </section>
+
+      <section class="guide-section">
+        <h2 class="section-title">不合格の原因1：第1問（仕訳）の失点</h2>
+        <p>僕はもともと仕訳が苦手でした。2026年に落ちた5回のうち4回は、第1問が満点なら合格点の70点を超えていました。</p>
+        <div class="story-table-wrap"><table class="story-table">
+          <thead><tr><th>回</th><th>実際の合計</th><th>第1問が満点だった場合</th></tr></thead>
+          <tbody>
+          ${ifFull}
+          </tbody>
+        </table></div>
+        <p>7回目は、第1問が満点でも69点で1点足りません。8回目は第3問が9点まで落ちていて、第1問が満点でも59点でした。</p>
+        <p>第1問は15問すべてが仕訳で、1問3点です。2問落とすと6点が消えます。僕の不合格は、ほぼこの数問の差でした。</p>
+      </section>
+
+      <section class="guide-section">
+        <h2 class="section-title">不合格の原因2：簿記3級の受験間隔が空いた</h2>
+        <p>3回目（2025年7月）から4回目（2026年5月）までは、310日空いています。3回落ちて、心が折れかけていました。記録を並べるまで、こんなに空いていたことに自分でも気づいていませんでした。</p>
+        <p>間が空いた後は、点数がほとんど伸びていません。反対に、間を詰めた回は伸びています。</p>
+        <ul>
+          <li>9回目は8回目の10日後に受けて、点数は11点上がりました。</li>
+          <li>10回目は9回目の4日後に受けて、19点上がって合格しました。</li>
+        </ul>
+      </section>
+
+      <section class="guide-section">
+        <h2 class="section-title">合格のために変えたこと1：仕訳を大量に解けるアプリを作った</h2>
+        <p>テキストや動画で仕訳の問題を解くと、ページを開いて、問題を探して、答えを見るまでに時間がかかります。もっと簡単に、数をこなしたいと思いました。</p>
+        <p>そこで、仕訳だけを金額を変えて何問でも解けるWebアプリ「無限仕訳」を自分で作りました。作ったのは4回目と5回目の間です。</p>
+        <p>第1問の点数は、作る前の3回が27点から33点でした。作った後の6回は33点から39点です。</p>
+      </section>
+
+      <section class="guide-section">
+        <h2 class="section-title">合格のために変えたこと2：受験の間を詰めた</h2>
+        <p>ネット試験は、申し込めば数日後に受けられます。最後は9回目の4日後に10回目を受けて、合格しました。間を詰めると、覚えた仕訳が抜ける前に本番を迎えられます。</p>
+      </section>
+
+      <section class="guide-section">
+        <h2 class="section-title">簿記3級に落ち続けている人へ：合格までの3ステップ</h2>
+        <p>僕のやり方をまとめると、次の3つです。</p>
+        <ol>
+          <li>内容の理解は、講座かテキストで固める（僕はクレアールでした）</li>
+          <li>仕訳は、理解とは別に、数をこなして手に覚えさせる</li>
+          <li>受験は、間を空けずに詰めて受ける</li>
+        </ol>
+        <p>講座を買っても受かるとは限りません。僕は買っても9回落ちました。ただ、理解の部分でクレアールに不満はありませんでした。動画で理解したい人には、今でも勧められる講座です。</p>
+      </section>
+    </div>
+    ${affiliateBlock('講座で理解を固めるなら', 'story')}
+    <section class="guide-section story-cta">
+      <p>仕訳の反復は、無料の無限仕訳でできます。登録は要りません。</p>
+      <a class="btn btn-next cta" href="../">仕訳を反復練習する →</a>
+      <a class="btn cta story-cta-sub" href="../mock/">第1問の模擬試験を解く →</a>
+    </section>
+    <div class="guide story">
+      <section class="guide-section">
+        <h2 class="section-title">次は簿記2級の合格を目指す</h2>
+        <p>第2問は10回とも13点以下で、最後まで弱いままでした。次は簿記2級を2027年3月に受けます。2級でも同じように記録を残していきます。</p>
+      </section>
+    </div>
+  </main>` + foot('../');
+}
+
 // ── 出力 ──
 fs.rmSync(OUT_DIR, { recursive: true, force: true });
 fs.mkdirSync(OUT_DIR, { recursive: true });
@@ -718,6 +833,8 @@ fs.mkdirSync(MOCK_DIR, { recursive: true });
 fs.writeFileSync(path.join(MOCK_DIR, 'index.html'), mockIndexPage());
 fs.mkdirSync(path.join(MOCK_DIR, 'random'), { recursive: true });
 fs.writeFileSync(path.join(MOCK_DIR, 'random', 'index.html'), randomPage());
+fs.mkdirSync(path.join(__dirname, 'story'), { recursive: true });
+fs.writeFileSync(path.join(__dirname, 'story', 'index.html'), storyPage());
 for (const e of MOCKS) {
   fs.mkdirSync(path.join(MOCK_DIR, String(e.n)), { recursive: true });
   fs.writeFileSync(path.join(MOCK_DIR, String(e.n), 'index.html'), mockPage(e));
@@ -729,6 +846,7 @@ const urls = [
   ...topicNames.map(n => ({ loc: `${SITE_URL}topics/${SLUGS[n]}/`, priority: '0.7' })),
   { loc: `${SITE_URL}mock/`, priority: '0.8' },
   ...MOCKS.map(e => ({ loc: `${SITE_URL}mock/${e.n}/`, priority: '0.7' })),
+  { loc: `${SITE_URL}story/`, priority: '0.8' },
 ];
 fs.writeFileSync(path.join(__dirname, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
