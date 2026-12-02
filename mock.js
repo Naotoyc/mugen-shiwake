@@ -186,6 +186,7 @@
         const q = wrong.find(w => w.topic === t);
         return `<li><a href="../../topics/${q.slug}/">${escHtml(t)}</a></li>`;
       }).join('')}</ul>` : '<p>全問正解です。</p>') +
+      (score < 45 ? `<a class="story-link" href="../../story/" data-story="mock_result">第1問の失点で9回落ちた人が、合格までに変えたこと →</a>` : '') +
       (RANDOM ? `<button class="btn btn-next" id="mock-new" type="button">新しい15問で解く</button>` : '') +
       `<button class="btn ${RANDOM ? 'btn-check' : 'btn-next'}" id="mock-retry" type="button">同じ問題でもう一度解く</button>`;
     $('mock-result').hidden = false;

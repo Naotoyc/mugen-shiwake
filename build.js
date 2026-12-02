@@ -442,6 +442,7 @@ function topicPage(name) {
     ${examplesHtml}
     <a class="btn btn-next cta" href="${appHref}">「${esc(name)}」の問題を無限に解く →</a>
     <p class="cta-note">金額がランダムに変わる同じ論点の問題を、答え合わせ・解説付きで何問でも解けます。無料・登録不要。</p>
+    <a class="story-link" href="../../story/" data-story="topic_page">僕は講座を買っても簿記3級に9回落ちました。合格までに何を変えたかの記録 →</a>
     ${affiliateBlock(`「${name}」を紙や講座で固めるなら`, 'topic_page')}
     ${relatedHtml}
   </main>` + foot('../../');

@@ -940,3 +940,18 @@ html[data-internal="1"] header::after {
 
 /* ── Utility ── */
 [hidden] { display: none !important; }
+
+/* 合格体験記への導線 */
+.story-link {
+  display: block;
+  margin: 16px 0 8px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--tag-bg);
+  color: var(--tag-fg);
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-decoration: none;
+}
+.story-link:hover { text-decoration: underline; }
