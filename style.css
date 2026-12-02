@@ -85,7 +85,7 @@ header {
 /* ── Site nav（練習する / 論点解説）── */
 .site-nav {
   display: flex;
-  max-width: 320px;
+  max-width: 400px;
   margin: 10px auto 0;
   padding: 3px;
   background: var(--bg);
@@ -95,7 +95,8 @@ header {
 .site-nav-tab {
   flex: 1;
   padding: 7px 0;
-  font-size: .85rem;
+  font-size: .82rem;
+  white-space: nowrap;
   font-weight: 700;
   text-align: center;
   color: var(--text-sub);

@@ -215,6 +215,7 @@ function siteNav(cssPrefix, current, appHref) {
     <a ${cls('app')} href="${appHref || cssPrefix}">練習する</a>
     <a ${cls('mock')} href="${cssPrefix}mock/">模擬試験</a>
     <a ${cls('topics')} href="${cssPrefix}topics/">論点解説</a>
+    <a ${cls('story')} href="${cssPrefix}story/">体験記</a>
   </nav>`;
 }
 function head({ title, description, canonical, jsonLd, cssPrefix, current, appHref }) {
@@ -727,7 +728,7 @@ function storyPage() {
     `<tr${n === 10 ? ' class="is-pass"' : ''}><td>${n}</td><td>${d}</td><td>${sum === null ? '不明' : n === 10 ? `<strong>${sum}（合格）</strong>` : sum}</td><td>${cell(q1)}</td><td>${cell(q2)}</td><td>${cell(q3)}</td></tr>`).join('\n          ');
   const ifFull = STORY_RECORDS.filter(r => [4, 5, 6, 7, 9].includes(r[0])).map(([n, , sum, q1]) =>
     `<tr><td>${n}</td><td>${sum}</td><td>${sum - q1 + 45}</td></tr>`).join('\n          ');
-  return head({ title, description, canonical: url, jsonLd, cssPrefix: '../', current: '' }) +
+  return head({ title, description, canonical: url, jsonLd, cssPrefix: '../', current: 'story' }) +
     breadcrumbs(crumbs) + `
   <section class="intro story-intro">
     <h1>${h1}</h1>
