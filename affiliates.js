@@ -34,7 +34,7 @@ const AFFILIATES = [
   {
     id: 'course-crear', kind: 'course',
     label: 'クレアール簿記アカデミー',
-    lead: '動画で理解したい人向け。講義が丁寧で、つまずきやすい所から説明してくれる',
+    lead: '動画で理解したい人向け。講義が丁寧で、先生の話が面白い',
     // アクセストレード。テキスト素材（飛び先 crear-ac.co.jp/boki/ の簿記ページ）。バナー素材はトップページ行きしか無いので使わない
     url: 'https://h.accesstrade.net/sp/cc?rk=01001zse00p1lz',
     display: 'button',
