@@ -489,12 +489,8 @@ def analyze(ga_cur, ga_prev, gsc_cur, gsc_prev, week_ago: dict | None = None, da
                 [f"内部のアクセスがページ表示の {mix*100:.0f}% を占めているからです。"],
                 [],
                 "設定していない端末で ?internal=1 を開いてから、数字を判断に使うべきです。"))
-        elif tot["users"] - c["users"] == 0 and tot["pv"] > 20:
-            out.append(prep(
-                "自分の端末のアクセスが集計に入っている可能性が高いです。",
-                ["内部として記録されたアクセスが 0 だったからです。"],
-                [],
-                "自分が使う端末すべてで ?internal=1 を一度開くべきです。"))
+        # 内部 0 は「GA4 のデータフィルタ Internal Traffic が有効で、内部の記録が最初から落ちている」状態でも起きる
+        # （2026-11-07 以降はこの状態）。混入の証拠にならないので警告しない。
 
     # 機械的なアクセスの除外（人数を明示する）
     bots = ga_cur.get("bots") or {}
