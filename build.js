@@ -429,7 +429,7 @@ function topicPage(name) {
     breadcrumbs(crumbs) + `
   <section class="intro">
     <h1>${esc(name)}の仕訳<span class="h1-sub">簿記3級 例題${n}問と解説</span></h1>
-    <p>簿記3級 第1問で出る「${esc(name)}」の仕訳を、例題${n}問で確認します。各問に借方・貸方と解説を付けています。</p>
+    <p>簿記3級 第1問で出る「${esc(name)}」の仕訳を、例題${n}問で確認します。各問に借方・貸方と解説を付けています。${READINGS[name] ? `「${esc(name)}」の読み方は「${READINGS[name]}」です。` : ''}</p>
     <div class="badges">
       <span class="badge">例題${n}問</span>
       <span class="badge">${level}</span>
@@ -448,6 +448,64 @@ function topicPage(name) {
     ${relatedHtml}
   </main>` + foot('../../');
 }
+
+// 勘定科目の読み方（「〇〇 読み方」の検索に対応。論点ページの導入文に出す）
+const READINGS = {
+  "売掛金": "うりかけきん",
+  "消費税": "しょうひぜい",
+  "売上": "うりあげ",
+  "減価償却費": "げんかしょうきゃくひ",
+  "前受金": "まえうけきん",
+  "立替金": "たてかえきん",
+  "現金過不足": "げんきんかぶそく",
+  "未払金": "みはらいきん",
+  "買掛金": "かいかけきん",
+  "仮払金": "かりばらいきん",
+  "現金": "げんきん",
+  "普通預金": "ふつうよきん",
+  "当座預金": "とうざよきん",
+  "小口現金": "こぐちげんきん",
+  "仕入": "しいれ",
+  "前払金": "まえばらいきん",
+  "未収入金": "みしゅうにゅうきん",
+  "仮受金": "かりうけきん",
+  "預り金": "あずかりきん",
+  "クレジット売掛金": "クレジットうりかけきん",
+  "受取手形": "うけとりてがた",
+  "支払手形": "しはらいてがた",
+  "電子記録債権": "でんしきろくさいけん",
+  "電子記録債務": "でんしきろくさいむ",
+  "借入金": "かりいれきん",
+  "備品": "びひん",
+  "消耗品費": "しょうもうひんひ",
+  "消耗品": "しょうもうひん",
+  "旅費交通費": "りょひこうつうひ",
+  "通信費": "つうしんひ",
+  "租税公課": "そぜいこうか",
+  "発送費": "はっそうひ",
+  "給料": "きゅうりょう",
+  "修繕費": "しゅうぜんひ",
+  "支払家賃": "しはらいやちん",
+  "受取家賃": "うけとりやちん",
+  "保険料": "ほけんりょう",
+  "貯蔵品": "ちょぞうひん",
+  "差入保証金": "さしいれほしょうきん",
+  "受取商品券": "うけとりしょうひんけん",
+  "貸倒引当金繰入": "かしだおれひきあてきんくりいれ",
+  "貸倒損失": "かしだおれそんしつ",
+  "貸倒引当金戻入": "かしだおれひきあてきんもどしいれ",
+  "償却債権取立益": "しょうきゃくさいけんとりたてえき",
+  "損益振替": "そんえきふりかえ",
+  "繰越利益剰余金": "くりこしりえきじょうよきん",
+  "資本金": "しほんきん",
+  "法人税等": "ほうじんぜいとう",
+  "前払費用": "まえばらいひよう",
+  "未払費用": "みはらいひよう",
+  "未収収益": "みしゅうしゅうえき",
+  "前受収益": "まえうけしゅうえき",
+  "固定資産売却益": "こていしさんばいきゃくえき",
+  "訂正仕訳": "ていせいしわけ"
+};
 
 // 解説セクション（topics-content.js の内容）
 function guideSection(g) {
@@ -586,7 +644,7 @@ const MOCKS = buildMocks();
 
 function mockPage(exam) {
   const url = `${SITE_URL}mock/${exam.n}/`;
-  const title = `簿記3級 第1問 模擬試験 第${exam.n}回（15問・45点満点・目標15分）【${SITE_NAME}】`;
+  const title = `簿記3級 無料模擬試験 第1問 第${exam.n}回（仕訳15問・45点満点・目標15分）【${SITE_NAME}】`;
   const description = `簿記3級 第1問（仕訳15問）の模擬試験 第${exam.n}回です。本番と同じ15問・1問3点・45点満点で、目標時間は15分。採点後に解説と論点ページへのリンクで復習できます。無料・登録不要。`;
   const crumbs = [{ name: SITE_NAME, href: '../../', url: SITE_URL }, { name: '模擬試験', href: '../', url: `${SITE_URL}mock/` }, { name: `第${exam.n}回`, url }];
   const jsonLd = { '@context': 'https://schema.org', '@graph': [
@@ -636,7 +694,7 @@ function mockPage(exam) {
 // 中身が毎回変わるので検索の対象にはせず、canonical は一覧に向け、sitemap にも入れない。
 function randomPage() {
   const url = `${SITE_URL}mock/`;
-  const title = `簿記3級 第1問 模擬試験 ランダム（開くたびに問題が変わる）【${SITE_NAME}】`;
+  const title = `簿記3級 無料模擬試験 第1問 ランダム（開くたびに問題が変わる）【${SITE_NAME}】`;
   const description = `簿記3級 第1問（仕訳15問・45点満点）の模擬試験です。開くたびに54論点から15問を選び直します。目標時間は15分。`;
   const crumbs = [{ name: SITE_NAME, href: '../../', url: SITE_URL }, { name: '模擬試験', href: '../', url }, { name: 'ランダム', url }];
   const jsonLd = { '@context': 'https://schema.org', '@graph': [breadcrumbJsonLd(crumbs)] };
@@ -668,7 +726,7 @@ function randomPage() {
 
 function mockIndexPage() {
   const url = `${SITE_URL}mock/`;
-  const title = `簿記3級 第1問 模擬試験（全${MOCK_COUNT}回・各15問・目標15分）【${SITE_NAME}】`;
+  const title = `簿記3級 模擬試験 無料｜第1問（仕訳15問）全${MOCK_COUNT}回・目標15分【${SITE_NAME}】`;
   const description = `簿記3級 第1問（仕訳15問・45点満点）の模擬試験を${MOCK_COUNT}回分、無料で解けます。本番と同じ形式で時間を計り、採点後は解説と論点ページで復習できます。登録不要・スマホ対応。`;
   const crumbs = [{ name: SITE_NAME, href: '../', url: SITE_URL }, { name: '模擬試験', url }];
   const jsonLd = { '@context': 'https://schema.org', '@graph': [
