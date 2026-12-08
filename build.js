@@ -9,6 +9,7 @@ const path = require('path');
 const { QUESTION_TEMPLATES } = require('./questions.js');
 const { AFFILIATES } = require('./affiliates.js');
 const { TOPIC_CONTENT } = require('./topics-content.js');
+const { COMPARE_CONTENT } = require('./compare-content.js');
 
 const crypto = require('crypto');
 // キャッシュ対策: アセット内容のハッシュを ?v= に付ける（index.html / about.html にも書き戻す）
@@ -439,6 +440,10 @@ function topicPage(name) {
   </section>
   <main>
     ${guideHtml}
+    ${comparesFor(name).length ? `<section class="related" aria-label="似た科目との違い">
+      <h2 class="section-title">似た科目との違い</h2>
+      <ul class="topic-list">${comparesFor(name).map(c => `<li><a href="../${c.slug}/">${esc(compareTitle(c))}</a></li>`).join('')}</ul>
+    </section>` : ''}
     ${guide ? `<h2 class="section-title">例題${n}問で確認する</h2>` : ''}
     ${examplesHtml}
     <a class="btn btn-next cta" href="${appHref}">「${esc(name)}」の問題を無限に解く →</a>
@@ -566,9 +571,87 @@ function indexPage() {
     <h2 class="section-title">まず押さえる（基礎）</h2>${list(groups.basic)}
     <h2 class="section-title">頻出の基本論点（標準）</h2>${list(groups.standard)}
     <h2 class="section-title">差がつく論点（試験レベル）</h2>${list(groups.hard)}
+    <h2 class="section-title">似た科目の違い</h2>
+    <ul class="topic-list">${COMPARE_CONTENT.map(c => `<li><a href="${c.slug}/">${esc(compareTitle(c))}</a></li>`).join('')}</ul>
     <a class="btn btn-next cta" href="../">全論点をアプリで反復練習 →</a>
     ${affiliateBlock('仕訳以外も含めて仕上げるなら', 'topics_index')}
   </main>` + foot('../');
+}
+
+// ── 「AとBの違い」ページ（compare-content.js） ──
+// 「未払金 未払費用 違い」のような検索に対応する。topics/<slug>/ に出力する。
+const compareTitle = c => `${c.a}と${c.b}の違い`;
+const comparesFor = name => COMPARE_CONTENT.filter(c => c.a === name || c.b === name);
+function comparePage(c) {
+  for (const k of [c.a, c.b]) if (!SLUGS[k]) throw new Error(`compare-content.js: 論点が見つからない: ${k}`);
+  const url = `${SITE_URL}topics/${c.slug}/`;
+  const h1 = compareTitle(c);
+  const title = `${h1}｜簿記3級 仕訳例と見分け方【${SITE_NAME}】`;
+  const description = `簿記3級「${c.a}」と「${c.b}」の違いを解説。${c.lead}`;
+  const crumbs = [
+    { name: SITE_NAME, href: '../../', url: SITE_URL },
+    { name: '論点一覧', href: '../', url: `${SITE_URL}topics/` },
+    { name: h1, url },
+  ];
+  const jsonLd = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Article', headline: title, description, inLanguage: 'ja', isAccessibleForFree: true,
+      dateModified: BUILD_DATE, mainEntityOfPage: url,
+      author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+      publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL } },
+    breadcrumbJsonLd(crumbs),
+    { '@type': 'FAQPage', mainEntity: c.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ] };
+  const reading = n => READINGS[n] ? `「${esc(n)}」の読み方は「${READINGS[n]}」です。` : '';
+  const others = COMPARE_CONTENT.filter(o => o !== c);
+  return head({ title, description, canonical: url, jsonLd, cssPrefix: '../../', current: 'topics' }) +
+    breadcrumbs(crumbs) + `
+  <section class="intro">
+    <h1>${esc(h1)}<span class="h1-sub">簿記3級 仕訳例と見分け方</span></h1>
+    <p>${esc(c.lead)}</p>
+    <p>${reading(c.a)}${reading(c.b)}</p>
+  </section>
+  <main>
+    <div class="guide">
+      <section class="guide-section">
+        <h2 class="section-title">${esc(h1)}を表で比べる</h2>
+        <div class="story-table-wrap"><table class="story-table compare-table">
+          <thead><tr><th></th><th>${esc(c.a)}</th><th>${esc(c.b)}</th></tr></thead>
+          <tbody>${c.rows.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody>
+        </table></div>
+      </section>
+      <section class="guide-section">
+        <h2 class="section-title">${esc(c.a)}と${esc(c.b)}の見分け方</h2>
+        ${c.rule.map(t => `<p>${esc(t)}</p>`).join('\n        ')}
+      </section>
+      ${c.examples.map(e => `<section class="guide-section">
+        <h2 class="section-title">${esc(e.label)}</h2>
+        <p>${esc(e.text)}</p>
+      </section>`).join('\n      ')}
+      <section class="guide-section">
+        <h2 class="section-title">よくある間違い</h2>
+        <ul>${c.mistakes.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      </section>
+      <section class="guide-section faq" aria-label="よくある質問">
+        <h2 class="section-title">よくある質問</h2>
+        ${c.faq.map(f => `<h3 class="faq-q">${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('\n        ')}
+      </section>
+    </div>
+    <h2 class="section-title">それぞれの仕訳を例題で確認する</h2>
+    <ul class="topic-list">
+      ${[c.a, c.b].map(n => `<li><a href="../${SLUGS[n]}/">${esc(n)}の仕訳<span class="topic-count">${topics.get(n).examples.length}問</span></a></li>`).join('')}
+    </ul>
+    <a class="btn btn-next cta" href="../../?topic=${encodeURIComponent(c.a)}">「${esc(c.a)}」をアプリで反復練習 →</a>
+    <a class="btn btn-check cta" href="../../?topic=${encodeURIComponent(c.b)}">「${esc(c.b)}」をアプリで反復練習 →</a>
+    <p class="cta-note">金額がランダムに変わる問題を、答え合わせ・解説付きで何問でも解けます。無料・登録不要。</p>
+    <a class="story-link" href="../../story/" data-story="compare_page">僕は講座を買っても簿記3級に9回落ちました。合格までに何を変えたかの記録 →</a>
+    ${affiliateBlock('紙や講座で固めるなら', 'compare_page')}
+    <section class="related" aria-label="ほかの違い">
+      <h2 class="section-title">ほかの「違い」</h2>
+      <ul class="topic-list">
+        ${others.map(o => `<li><a href="../${o.slug}/">${esc(compareTitle(o))}</a></li>`).join('')}
+      </ul>
+    </section>
+  </main>` + foot('../../');
 }
 
 // ── 第1問 模擬試験（全10回・各15問） ──
@@ -736,7 +819,7 @@ function mockIndexPage() {
   return head({ title, description, canonical: url, jsonLd, cssPrefix: '../', current: 'mock' }) +
     breadcrumbs(crumbs) + `
   <section class="intro">
-    <h1>簿記3級 第1問 模擬試験<span class="h1-sub">全${MOCK_COUNT}回・各15問・45点満点・目標15分</span></h1>
+    <h1>簿記3級 第1問 模擬試験（無料）<span class="h1-sub">全${MOCK_COUNT}回・各15問・45点満点・目標15分</span></h1>
     <p>第1問は仕訳15問・45点で、試験全体の配点の半分近くを占めます。本番と同じ15問を、目標の15分で解き切る練習用です。</p>
     <p>「ランダム」は開くたびに15問を選び直します。「第1回」から「第10回」は中身が固定なので、間違えた回を何度でも解き直せます。自分の最高点は、この端末に記録されます。</p>
   </section>
@@ -890,6 +973,11 @@ for (const name of topicNames) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), topicPage(name));
 }
+for (const c of COMPARE_CONTENT) {
+  const dir = path.join(OUT_DIR, c.slug);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), comparePage(c));
+}
 
 fs.rmSync(MOCK_DIR, { recursive: true, force: true });
 fs.mkdirSync(MOCK_DIR, { recursive: true });
@@ -907,6 +995,7 @@ const urls = [
   { loc: SITE_URL, priority: '1.0' },
   { loc: `${SITE_URL}topics/`, priority: '0.8' },
   ...topicNames.map(n => ({ loc: `${SITE_URL}topics/${SLUGS[n]}/`, priority: '0.7' })),
+  ...COMPARE_CONTENT.map(c => ({ loc: `${SITE_URL}topics/${c.slug}/`, priority: '0.7' })),
   { loc: `${SITE_URL}mock/`, priority: '0.8' },
   ...MOCKS.map(e => ({ loc: `${SITE_URL}mock/${e.n}/`, priority: '0.7' })),
   { loc: `${SITE_URL}story/`, priority: '0.8' },

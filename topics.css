@@ -215,3 +215,8 @@ body:has(#mock-main) header { position: static; }
   .story-table { font-size: .8rem; }
   .story-table th, .story-table td { padding: 5px 4px; }
 }
+
+/* 「AとBの違い」ページの比較表 */
+.compare-table { white-space: normal; }
+.story-table.compare-table th, .story-table.compare-table td, .story-table.compare-table td:nth-child(n) { text-align: left; vertical-align: top; }
+.compare-table tbody th { white-space: nowrap; font-weight: 600; }
