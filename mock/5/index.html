@@ -288,6 +288,19 @@
       track('affiliate_click', { id: a.dataset.aff, kind: a.dataset.kind, place: a.dataset.place });
     });
   });
+  // 教材カードが画面に入ったら1回だけ記録する（論点・違い・体験記・模擬試験のページ。アプリ側は script.js）
+  if ('IntersectionObserver' in window) {
+    document.querySelectorAll('.promo').forEach(function (sec) {
+      var a = sec.querySelector('a[data-aff]');
+      if (!a) return;
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (e) { return e.isIntersecting; })) return;
+        io.disconnect();
+        track('affiliate_view', { place: a.dataset.place });
+      }, { threshold: 0.5 });
+      io.observe(sec);
+    });
+  }
 })();
 </script>
 </body>
