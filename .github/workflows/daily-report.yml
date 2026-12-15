@@ -3,7 +3,8 @@ name: daily-report
 # 無限仕訳 レポート（GA4 / GSC 直近7日・前週比）を毎朝 Slack に送り、
 # ダッシュボード用の reports/history.json を更新してコミットする。
 # tools/x_queue.json に当日の X 予約文があれば、本文入りの投稿画面を開くボタンを Slack に付ける（投稿は人。API 課金なし）。
-# 毎日 06:30 JST = 21:30 UTC。手動実行も可。
+# 毎日 06:30 JST に Mac の launchd（~/Library/LaunchAgents/com.toishi.mugen-daily-trigger.plist）が workflow_dispatch で起こす。
+# GitHub の schedule（21:30 UTC）は数時間遅れるので予備。当日分が送信済みなら schedule の回は何もしない（Slack の二重送信を防ぐ）。
 # 必要な Secrets:
 #   GOOGLE_SERVICE_ACCOUNT_JSON  サービスアカウント JSON の中身（toishi-revenue-os と共用）
 #   MUGEN_GA4_PROPERTY_ID        GA4 プロパティID（数字）
@@ -27,15 +28,28 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Skip the scheduled run if today's report is already sent
+        id: guard
+        run: |
+          last=$(python3 -c "import json;print(json.load(open('reports/history.json'))[-1]['date'])")
+          today=$(TZ=Asia/Tokyo date +%F)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$last" = "$today" ]; then
+            echo "当日分（$today）は送信済みなので何もしません"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-python@v5
+        if: steps.guard.outputs.skip != 'true'
         with:
           python-version: "3.12"
-      - run: pip install -q google-analytics-data==0.18.8 google-api-python-client==2.128.0 google-auth==2.29.0 requests==2.31.0
+      - if: steps.guard.outputs.skip != 'true'
+        run: pip install -q google-analytics-data==0.18.8 google-api-python-client==2.128.0 google-auth==2.29.0 requests==2.31.0
       - name: Write service account file
+        if: steps.guard.outputs.skip != 'true'
         run: printf '%s' "$SA_JSON" > "$RUNNER_TEMP/sa.json"
         env:
           SA_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
       - name: Run report
+        if: steps.guard.outputs.skip != 'true'
         run: python tools/weekly_report.py --slack --history reports/history.json --x-queue tools/x_queue.json --out "$RUNNER_TEMP/report.md"
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ runner.temp }}/sa.json
@@ -44,6 +58,7 @@ jobs:
           DASHBOARD_URL: https://naotoyc.github.io/mugen-shiwake/reports/
           TZ: Asia/Tokyo
       - name: Commit history
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -53,6 +68,7 @@ jobs:
           git pull --rebase origin main
           git push
       - uses: actions/upload-artifact@v4
+        if: steps.guard.outputs.skip != 'true'
         with:
           name: daily-report
           path: ${{ runner.temp }}/report.md
