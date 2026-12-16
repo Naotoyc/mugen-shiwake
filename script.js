@@ -741,7 +741,19 @@ function renderPromoCard(answered = false) {
     });
   });
   card.hidden = false;
-  track('affiliate_view', { place: 'app', question_count: questionCount });
+  watchPromoCard(card);
+}
+// 教材カードの枠の半分以上が画面に入ったら、ページを開くごとに1回だけ記録する（論点・体験記などの静的ページと同じ条件）
+let promoWatched = false;
+function watchPromoCard(card) {
+  if (promoWatched || !('IntersectionObserver' in window)) return;
+  promoWatched = true;
+  const io = new IntersectionObserver(entries => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    io.disconnect();
+    track('affiliate_view', { place: 'app', question_count: questionCount });
+  }, { threshold: 0.5 });
+  io.observe(card);
 }
 function initAskAI() {
   const box = document.getElementById('ask-ai');
