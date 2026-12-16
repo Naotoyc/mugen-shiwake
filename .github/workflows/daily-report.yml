@@ -32,9 +32,10 @@ jobs:
         id: guard
         run: |
           last=$(python3 -c "import json;print(json.load(open('reports/history.json'))[-1]['date'])")
-          today=$(TZ=Asia/Tokyo date +%F)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$last" = "$today" ]; then
-            echo "当日分（$today）は送信済みなので何もしません"
+          # schedule は日付をまたいで遅れることがあるので、06:30 を1日の区切りにして判定する
+          day=$(TZ=Asia/Tokyo date -d '390 minutes ago' +%F)
+          if [ "${{ github.event_name }}" = "schedule" ] && [[ ! "$last" < "$day" ]]; then
+            echo "$day の分は送信済みなので何もしません（最後の送信: $last）"
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/setup-python@v5
