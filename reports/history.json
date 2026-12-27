@@ -25824,5 +25824,513 @@
    "gsc_error": false,
    "end": "2026-12-26"
   }
+ },
+ {
+  "date": "2026-12-28",
+  "ga_range": [
+   "2026-12-21",
+   "2026-12-27"
+  ],
+  "gsc_range": [
+   "2026-12-19",
+   "2026-12-25"
+  ],
+  "cur": {
+   "sessions": 53,
+   "sessions_ext": 53,
+   "pv": 156,
+   "pv_ext": 156,
+   "users": 23,
+   "users_ext": 23,
+   "new_users": 18,
+   "new_users_ext": 18,
+   "bot_users": 8,
+   "bot_pv": 8,
+   "affiliate_view": 74,
+   "affiliate_click": 0,
+   "topic_page_to_app": 10,
+   "affiliate_viewers": 22,
+   "gsc_impressions": 584,
+   "gsc_clicks": 16
+  },
+  "prev": {
+   "sessions": 67,
+   "sessions_ext": 67,
+   "pv": 151,
+   "pv_ext": 151,
+   "users": 32,
+   "users_ext": 32,
+   "new_users": 28,
+   "new_users_ext": 28,
+   "bot_users": 10,
+   "bot_pv": 10,
+   "affiliate_view": 600,
+   "affiliate_click": 1,
+   "topic_page_to_app": 9,
+   "affiliate_viewers": 29,
+   "gsc_impressions": 467,
+   "gsc_clicks": 22
+  },
+  "queries": [
+   {
+    "key": "簿記3級 10回落ちた",
+    "impressions": 5,
+    "clicks": 1,
+    "position": 5.2
+   },
+   {
+    "key": "決算 振替 仕訳",
+    "impressions": 5,
+    "clicks": 0,
+    "position": 16.8
+   },
+   {
+    "key": "租税公課 簿記3級",
+    "impressions": 4,
+    "clicks": 0,
+    "position": 11
+   },
+   {
+    "key": "貸倒引当金 勘定科目",
+    "impressions": 4,
+    "clicks": 0,
+    "position": 19.5
+   },
+   {
+    "key": "償却債権取立益",
+    "impressions": 3,
+    "clicks": 0,
+    "position": 33.666666666666664
+   }
+  ],
+  "pages": [
+   {
+    "key": "https://naotoyc.github.io/mugen-shiwake/topics/kurikoshi-rieki-joyokin/",
+    "impressions": 65,
+    "clicks": 0,
+    "position": 28.523076923076925
+   },
+   {
+    "key": "https://naotoyc.github.io/mugen-shiwake/topics/soneki-furikae/",
+    "impressions": 50,
+    "clicks": 0,
+    "position": 11.28
+   },
+   {
+    "key": "https://naotoyc.github.io/mugen-shiwake/",
+    "impressions": 37,
+    "clicks": 8,
+    "position": 11.432432432432432
+   },
+   {
+    "key": "https://naotoyc.github.io/mugen-shiwake/topics/kashidaore-hikiatekin-modoshiire/",
+    "impressions": 35,
+    "clicks": 1,
+    "position": 30.97142857142857
+   },
+   {
+    "key": "https://naotoyc.github.io/mugen-shiwake/topics/maeuke-shueki/",
+    "impressions": 34,
+    "clicks": 0,
+    "position": 49.23529411764706
+   }
+  ],
+  "gsc_error": false,
+  "notes": [
+   "・今週の詰まりは、「サイトを訪問する」の段階です。\n　理由は、訪問した人数が 23人で、基準の 30人に届いていないからです。\n\n　具体的には、4つの数字は、Google 検索に表示された回数 584回（前週は 467回）、訪問した人数 23人（前週は 32人）、教材カードを見た人数 22人（前週は 29人）、教材カードがクリックされた回数 0回（前週は 1回）でした。\n　Google 検索で表示が多い検索語は「簿記3級 10回落ちた、決算 振替 仕訳、租税公課 簿記3級」です。\n\n　そのため、表示が多い検索語の論点ページの題名と説明文を見直すべきです。",
+   "・機械的なアクセスを、4つの数字から除外しました。\n　理由は、国が日本以外、参照元が直接、滞在 0秒の3条件が重なるアクセスが 8人分あったからです。\n\n　そのため、この報告の数字は、機械的なアクセスを除外した後の値として読んでください。"
+  ],
+  "daily": [
+   {
+    "date": "2026-11-30",
+    "new_users_ext": 0,
+    "users_ext": 1
+   },
+   {
+    "date": "2026-12-01",
+    "new_users_ext": 0,
+    "users_ext": 1
+   },
+   {
+    "date": "2026-12-02",
+    "new_users_ext": 1,
+    "users_ext": 2
+   },
+   {
+    "date": "2026-12-03",
+    "new_users_ext": 1,
+    "users_ext": 1
+   },
+   {
+    "date": "2026-12-04",
+    "new_users_ext": 1,
+    "users_ext": 1
+   },
+   {
+    "date": "2026-12-05",
+    "new_users_ext": 2,
+    "users_ext": 2
+   },
+   {
+    "date": "2026-12-06",
+    "new_users_ext": 6,
+    "users_ext": 7
+   },
+   {
+    "date": "2026-12-07",
+    "new_users_ext": 2,
+    "users_ext": 4
+   },
+   {
+    "date": "2026-12-08",
+    "new_users_ext": 4,
+    "users_ext": 6
+   },
+   {
+    "date": "2026-12-09",
+    "new_users_ext": 5,
+    "users_ext": 6
+   },
+   {
+    "date": "2026-12-10",
+    "new_users_ext": 9,
+    "users_ext": 11
+   },
+   {
+    "date": "2026-12-11",
+    "new_users_ext": 4,
+    "users_ext": 7
+   },
+   {
+    "date": "2026-12-12",
+    "new_users_ext": 3,
+    "users_ext": 5
+   },
+   {
+    "date": "2026-12-13",
+    "new_users_ext": 2,
+    "users_ext": 6
+   },
+   {
+    "date": "2026-12-14",
+    "new_users_ext": 6,
+    "users_ext": 8
+   },
+   {
+    "date": "2026-12-15",
+    "new_users_ext": 6,
+    "users_ext": 8
+   },
+   {
+    "date": "2026-12-16",
+    "new_users_ext": 2,
+    "users_ext": 5
+   },
+   {
+    "date": "2026-12-17",
+    "new_users_ext": 7,
+    "users_ext": 8
+   },
+   {
+    "date": "2026-12-18",
+    "new_users_ext": 4,
+    "users_ext": 5
+   },
+   {
+    "date": "2026-12-19",
+    "new_users_ext": 3,
+    "users_ext": 4
+   },
+   {
+    "date": "2026-12-20",
+    "new_users_ext": 0,
+    "users_ext": 1
+   },
+   {
+    "date": "2026-12-21",
+    "new_users_ext": 4,
+    "users_ext": 5
+   },
+   {
+    "date": "2026-12-22",
+    "new_users_ext": 4,
+    "users_ext": 5
+   },
+   {
+    "date": "2026-12-23",
+    "new_users_ext": 1,
+    "users_ext": 3
+   },
+   {
+    "date": "2026-12-24",
+    "new_users_ext": 2,
+    "users_ext": 3
+   },
+   {
+    "date": "2026-12-25",
+    "new_users_ext": 2,
+    "users_ext": 5
+   },
+   {
+    "date": "2026-12-26",
+    "new_users_ext": 5,
+    "users_ext": 8
+   },
+   {
+    "date": "2026-12-27",
+    "new_users_ext": 0,
+    "users_ext": 2
+   }
+  ],
+  "periods": {
+   "monthly": [
+    {
+     "sessions": 82,
+     "sessions_ext": 82,
+     "pv": 89,
+     "pv_ext": 89,
+     "users": 64,
+     "users_ext": 64,
+     "new_users": 64,
+     "new_users_ext": 64,
+     "affiliate_view": 0,
+     "affiliate_click": 0,
+     "topic_page_to_app": 0,
+     "affiliate_viewers": 0,
+     "gsc_impressions": 2,
+     "gsc_clicks": 0,
+     "key": "2026-05",
+     "label": "2026年5月",
+     "start": "2026-05-01",
+     "end": "2026-05-31",
+     "days": 31,
+     "partial": false
+    },
+    {
+     "sessions": 0,
+     "sessions_ext": 0,
+     "pv": 109,
+     "pv_ext": 109,
+     "users": 0,
+     "users_ext": 0,
+     "new_users": 2,
+     "new_users_ext": 2,
+     "affiliate_view": 0,
+     "affiliate_click": 0,
+     "topic_page_to_app": 0,
+     "affiliate_viewers": 0,
+     "gsc_impressions": 1,
+     "gsc_clicks": 0,
+     "key": "2026-06",
+     "label": "2026年6月",
+     "start": "2026-06-01",
+     "end": "2026-06-30",
+     "days": 30,
+     "partial": false
+    },
+    {
+     "sessions": 5,
+     "sessions_ext": 5,
+     "pv": 5,
+     "pv_ext": 5,
+     "users": 5,
+     "users_ext": 5,
+     "new_users": 3,
+     "new_users_ext": 3,
+     "affiliate_view": 0,
+     "affiliate_click": 0,
+     "topic_page_to_app": 0,
+     "affiliate_viewers": 0,
+     "gsc_impressions": 0,
+     "gsc_clicks": 0,
+     "key": "2026-07",
+     "label": "2026年7月",
+     "start": "2026-07-01",
+     "end": "2026-07-31",
+     "days": 31,
+     "partial": false
+    },
+    {
+     "sessions": 2,
+     "sessions_ext": 2,
+     "pv": 2,
+     "pv_ext": 2,
+     "users": 2,
+     "users_ext": 2,
+     "new_users": 1,
+     "new_users_ext": 1,
+     "affiliate_view": 0,
+     "affiliate_click": 0,
+     "topic_page_to_app": 0,
+     "affiliate_viewers": 0,
+     "gsc_impressions": 0,
+     "gsc_clicks": 0,
+     "key": "2026-08",
+     "label": "2026年8月",
+     "start": "2026-08-01",
+     "end": "2026-08-31",
+     "days": 31,
+     "partial": false
+    },
+    {
+     "sessions": 7,
+     "sessions_ext": 7,
+     "pv": 10,
+     "pv_ext": 10,
+     "users": 6,
+     "users_ext": 6,
+     "new_users": 5,
+     "new_users_ext": 5,
+     "affiliate_view": 0,
+     "affiliate_click": 0,
+     "topic_page_to_app": 0,
+     "affiliate_viewers": 0,
+     "gsc_impressions": 0,
+     "gsc_clicks": 0,
+     "key": "2026-09",
+     "label": "2026年9月",
+     "start": "2026-09-01",
+     "end": "2026-09-30",
+     "days": 30,
+     "partial": false
+    },
+    {
+     "sessions": 38,
+     "sessions_ext": 37,
+     "pv": 119,
+     "pv_ext": 117,
+     "users": 13,
+     "users_ext": 12,
+     "new_users": 9,
+     "new_users_ext": 9,
+     "affiliate_view": 28,
+     "affiliate_click": 0,
+     "topic_page_to_app": 3,
+     "affiliate_viewers": 6,
+     "gsc_impressions": 1,
+     "gsc_clicks": 0,
+     "key": "2026-10",
+     "label": "2026年10月",
+     "start": "2026-10-01",
+     "end": "2026-10-31",
+     "days": 31,
+     "partial": false
+    },
+    {
+     "sessions": 34,
+     "sessions_ext": 34,
+     "pv": 68,
+     "pv_ext": 68,
+     "users": 25,
+     "users_ext": 25,
+     "new_users": 24,
+     "new_users_ext": 24,
+     "affiliate_view": 202,
+     "affiliate_click": 1,
+     "topic_page_to_app": 4,
+     "affiliate_viewers": 12,
+     "gsc_impressions": 597,
+     "gsc_clicks": 6,
+     "key": "2026-11",
+     "label": "2026年11月",
+     "start": "2026-11-01",
+     "end": "2026-11-30",
+     "days": 30,
+     "partial": false
+    },
+    {
+     "sessions": 214,
+     "sessions_ext": 214,
+     "pv": 525,
+     "pv_ext": 525,
+     "users": 88,
+     "users_ext": 88,
+     "new_users": 86,
+     "new_users_ext": 86,
+     "affiliate_view": 1515,
+     "affiliate_click": 3,
+     "topic_page_to_app": 42,
+     "affiliate_viewers": 68,
+     "gsc_impressions": 1712,
+     "gsc_clicks": 53,
+     "key": "2026-12",
+     "label": "2026年12月",
+     "start": "2026-12-01",
+     "end": "2026-12-27",
+     "days": 27,
+     "partial": true
+    }
+   ],
+   "quarterly": [
+    {
+     "sessions": 78,
+     "sessions_ext": 78,
+     "pv": 198,
+     "pv_ext": 198,
+     "users": 51,
+     "users_ext": 51,
+     "new_users": 66,
+     "new_users_ext": 66,
+     "affiliate_view": 0,
+     "affiliate_click": 0,
+     "topic_page_to_app": 0,
+     "affiliate_viewers": 0,
+     "gsc_impressions": 3,
+     "gsc_clicks": 0,
+     "key": "2026-Q2",
+     "label": "2026年4月から6月",
+     "start": "2026-04-01",
+     "end": "2026-06-30",
+     "days": 91,
+     "partial": false
+    },
+    {
+     "sessions": 14,
+     "sessions_ext": 14,
+     "pv": 17,
+     "pv_ext": 17,
+     "users": 11,
+     "users_ext": 11,
+     "new_users": 9,
+     "new_users_ext": 9,
+     "affiliate_view": 0,
+     "affiliate_click": 0,
+     "topic_page_to_app": 0,
+     "affiliate_viewers": 0,
+     "gsc_impressions": 0,
+     "gsc_clicks": 0,
+     "key": "2026-Q3",
+     "label": "2026年7月から9月",
+     "start": "2026-07-01",
+     "end": "2026-09-30",
+     "days": 92,
+     "partial": false
+    },
+    {
+     "sessions": 287,
+     "sessions_ext": 286,
+     "pv": 712,
+     "pv_ext": 710,
+     "users": 123,
+     "users_ext": 122,
+     "new_users": 119,
+     "new_users_ext": 119,
+     "affiliate_view": 1745,
+     "affiliate_click": 4,
+     "topic_page_to_app": 49,
+     "affiliate_viewers": 85,
+     "gsc_impressions": 2310,
+     "gsc_clicks": 59,
+     "key": "2026-Q4",
+     "label": "2026年10月から12月",
+     "start": "2026-10-01",
+     "end": "2026-12-27",
+     "days": 88,
+     "partial": true
+    }
+   ],
+   "gsc_error": false,
+   "end": "2026-12-27"
+  }
  }
 ]
